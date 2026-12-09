@@ -1,0 +1,26 @@
+{
+  "name": "minerador-ofertas",
+  "version": "1.0.0",
+  "description": "Minerador de Ofertas: espiona a Biblioteca de Anúncios do Meta sem login e mostra as ofertas que estão vendendo",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "postinstall": "playwright install chromium",
+    "scrape": "node tools/ad-library/scrape.js",
+    "rank": "node tools/ad-library/rank.js",
+    "watch": "node tools/ad-library/watch.js",
+    "doctor": "node tools/ad-library/doctor.js",
+    "pages": "node tools/ad-library/pages.js",
+    "report": "node tools/ad-library/report.js",
+    "download": "node tools/ad-library/download.js",
+    "lp": "node tools/ad-library/lp.js",
+    "find-page": "node tools/ad-library/find-page.js",
+    "painel": "node app/server.js"
+  },
+  "dependencies": {
+    "playwright": "1.59.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

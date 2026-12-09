@@ -1,0 +1,25 @@
+{
+  "country": "BR",
+  "max_per_keyword": 60,
+  "max_per_page": 100,
+  "keywords": [
+    {
+      "q": "emagrecer",
+      "match": "emagrec|barriga|peso"
+    },
+    {
+      "q": "renda extra"
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.facebook.com/nome.da.pagina",
+      "name": "Concorrente A (cole o link da página)"
+    }
+  ],
+  "discord_webhook": "",
+  "telegram": {
+    "bot_token": "",
+    "chat_id": ""
+  }
+}
