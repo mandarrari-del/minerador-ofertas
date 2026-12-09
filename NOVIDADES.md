@@ -6,6 +6,7 @@ A mais nova fica em cima.
 
 - Cada palavra agora puxa 500 anúncios por padrão (opções: 100, 250, 500 e 1.000).
 - A rolagem espera mais quando o Facebook demora a carregar e nas buscas grandes, para não voltar vazia.
+- Ícone novo do espião, desenho próprio.
 
 ## 09/12/2026: lançamento
 

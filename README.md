@@ -1,4 +1,4 @@
-<p align="center"><img src="app/assets/espiao.png" width="96" alt=""></p>
+<p align="center"><img src="app/assets/espiao.svg" width="96" alt=""></p>
 
 <h1 align="center">Minerador de Ofertas</h1>
 
