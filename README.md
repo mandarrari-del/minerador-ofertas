@@ -11,6 +11,7 @@ Sem login · sem token · sem mensalidade · roda no seu computador</p>
 
 | Data | O que chegou | Onde |
 |---|---|---|
+| 09/12/2026 | **500 anúncios por busca** (padrão; dá para pedir até 1.000) e rolagem mais paciente, que evita busca voltando vazia | [`app/`](app/) · [`scrape.js`](tools/ad-library/scrape.js) |
 | 09/12/2026 | **Lançamento:** painel com busca por palavra, nicho, concorrente, país, idioma, data e 12 filtros de oferta, nota de vencedor, janela do anúncio e planilha | [`app/`](app/) · [`SKILL.md`](SKILL.md) |
 
 Histórico completo em [NOVIDADES.md](NOVIDADES.md).
@@ -78,7 +79,7 @@ Na primeira vez ele baixa o navegador Chromium (~150 MB). Deu erro? Rode `npm ru
 **Limites honestos**
 
 - A Biblioteca **não mostra quanto cada anúncio gasta**. Tempo no ar e variações são sinais indiretos.
-- Cada palavra leva ~1 minuto. Muitas buscas seguidas podem levar um bloqueio de alguns minutos.
+- Com 500 anúncios, cada palavra leva uns 5 a 8 minutos (100 leva ~1 minuto). Muitas buscas seguidas podem levar um bloqueio de alguns minutos.
 - O Facebook às vezes ignora o filtro de data; o painel refiltra do lado dele.
 - Links de imagem e vídeo vencem em poucos dias: busque na hora ou use `download.js`.
 - O filtro de plataforma de venda só pega quando o link do anúncio vai direto para a plataforma.
@@ -89,7 +90,7 @@ Na primeira vez ele baixa o navegador Chromium (~150 MB). Deu erro? Rode `npm ru
 ## Linha de comando
 
 ```bash
-node tools/ad-library/scrape.js --q "renda extra" --country BR --lang pt --max 80
+node tools/ad-library/scrape.js --q "renda extra" --country BR --lang pt --max 500
 node tools/ad-library/rank.js output/<arquivo>.json --top 15
 node tools/ad-library/pages.js output/<arquivo>.json
 node tools/ad-library/lp.js output/<arquivo>.json --top 10        # lê as páginas de venda

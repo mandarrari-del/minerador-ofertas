@@ -86,7 +86,7 @@ async function startJob(body) {
   jobs.set(id, job);
 
   const country = clean(body.country, RE.country) || 'BR';
-  const max = Math.min(Math.max(parseInt(body.max, 10) || 60, 10), 300);
+  const max = Math.min(Math.max(parseInt(body.max, 10) || 500, 10), 1000);
   const base = ['--country', country, '--max', String(max)];
   const add = (k, v, re) => { const c = clean(v, re); if (c) base.push('--' + k, c); };
   job.filtros = { dateMin: clean(body.dateMin, RE.date), dateMax: clean(body.dateMax, RE.date) };

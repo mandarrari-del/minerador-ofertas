@@ -2,6 +2,11 @@
 
 A mais nova fica em cima.
 
+## 09/12/2026: 500 anúncios por busca
+
+- Cada palavra agora puxa 500 anúncios por padrão (opções: 100, 250, 500 e 1.000).
+- A rolagem espera mais quando o Facebook demora a carregar e nas buscas grandes, para não voltar vazia.
+
 ## 09/12/2026: lançamento
 
 - Painel local (http://127.0.0.1:8870) no estilo das ferramentas de spy, tema claro.

@@ -136,9 +136,11 @@ function parseText(t) {
   const scripts = await page.$$eval('script[type="application/json"]', els => els.map(e => e.textContent).filter(t => t.includes('ad_archive_id')));
   for (const s of scripts) { try { walk(JSON.parse(s)); } catch { /* ignora */ } }
 
-  // Rola para carregar mais; para quando juntar o pedido ou 6 rolagens sem nada novo
+  // Rola para carregar mais; para quando juntar o pedido ou várias rolagens sem nada novo
+  // (mais paciência no começo, quando o Facebook ainda está carregando, e em buscas grandes)
   let stale = 0, last = -1;
-  while (ads.size < max && stale < 6) {
+  const limite = () => (ads.size === 0 ? 12 : max > 200 ? 10 : 6);
+  while (ads.size < max && stale < limite()) {
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(2500);
     if (ads.size === last) stale++; else { stale = 0; last = ads.size; }

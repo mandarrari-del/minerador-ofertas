@@ -19,14 +19,14 @@ Pasta desta skill: a mesma deste arquivo (chamada aqui de `RAIZ`). Tudo roda a p
    O painel fica em http://127.0.0.1:8870. Diga isso à pessoa.
 3. **Se ela já disse o nicho ou a palavra**, você pode buscar direto pela API do painel e resumir:
    ```bash
-   curl -s -X POST http://127.0.0.1:8870/api/buscar -d '{"q":"emagrecer, secar barriga","country":"BR","lang":"pt","max":"80"}'
+   curl -s -X POST http://127.0.0.1:8870/api/buscar -d '{"q":"emagrecer, secar barriga","country":"BR","lang":"pt","max":"500"}'
    # devolve {"id": "..."}; consulte até status = "pronto" (cada palavra leva ~1 min):
    curl -s http://127.0.0.1:8870/api/job/<id>
    ```
    Campos aceitos: `q` (vírgulas separam buscas), `nicho` (chave de `/api/nichos`), `page` (link ou ID da
    página), `country` (BR, PT, US, ..., ALL), `lang` (pt, en, es...), `dateMin`/`dateMax` (AAAA-MM-DD),
    `media` (all, video, image, meme), `platform` (instagram, facebook, messenger, threads, audience_network),
-   `status` (active, all), `sort` (top, new), `max` (10 a 300), `loose` (true = qualquer palavra).
+   `status` (active, all), `sort` (top, new), `max` (10 a 1000, padrão 500), `loose` (true = qualquer palavra).
 4. **Analise o resultado** para a pessoa, sem inventar nada que não esteja nos dados:
    - Filtre anúncios com página de venda (link que não é WhatsApp, Instagram, Facebook nem loja de app).
    - Ordene pela nota: `dias_no_ar + 2 × variações` (variações limitadas a 30).
@@ -38,7 +38,7 @@ Pasta desta skill: a mesma deste arquivo (chamada aqui de `RAIZ`). Tudo roda a p
 ## Pela linha de comando (sem o painel)
 
 ```bash
-node tools/ad-library/scrape.js --q "renda extra" --country BR --lang pt --max 80   # salva em output/
+node tools/ad-library/scrape.js --q "renda extra" --country BR --lang pt --max 500  # salva em output/
 node tools/ad-library/rank.js output/<arquivo>.json --top 15                        # vencedores e em teste
 node tools/ad-library/pages.js output/<arquivo>.json                                # ranking de anunciantes
 node tools/ad-library/lp.js output/<arquivo>.json --top 10                          # lê as páginas de venda
